@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "ArenaX",
+  "version": "1.0.0",
+  "description": "AI-powered workflows for web pages",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/pull/*",
+        "https://github.com/*/compare/*",
+        "https://github.com/*/issues/*",
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ArenaX",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "host_permissions": [
+  "https://*.github.com/",
+  "https://chat.openai.com/",
+  "https://*.anthropic.com/"
+  ]
+} 
